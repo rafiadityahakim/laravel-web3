@@ -104,6 +104,11 @@ class CatatanCrudTest extends TestCase
             'isi' => 'Isi baru',
         ])->assertRedirect(route('login'));
         $this->delete(route('catatan.destroy', $catatan))->assertRedirect(route('login'));
+        $this->patch(route('catatan.archive', $catatan))->assertRedirect(route('login'));
+        $this->patch(route('catatan.restore', $catatan))->assertRedirect(route('login'));
+        $this->get(route('catatan.attachment', $catatan))->assertRedirect(route('login'));
+        $this->post(route('catatan.import'))->assertRedirect(route('login'));
+        $this->get(route('catatan.export'))->assertRedirect(route('login'));
 
         $this->assertDatabaseHas('catatan', [
             'id' => $catatan->id,

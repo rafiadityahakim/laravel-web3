@@ -9,7 +9,20 @@ class Catatan extends Model
 {
     protected $table = 'catatan';
 
-    protected $fillable = ['judul', 'isi'];
+    protected $fillable = [
+        'judul',
+        'isi',
+        'attachment_path',
+        'attachment_name',
+        'archived_at',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'archived_at' => 'datetime',
+        ];
+    }
 
     public function user(): BelongsTo
     {
